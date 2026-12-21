@@ -1,3 +1,10 @@
+## 1.3.0 (2026-12-21)
+
+* build: switch from saxes to @salve-iterum/saxes ([0cbc94d](https://github.com/salve-iterum/salve/commit/0cbc94d))
+* fix: anyURI validation accepted almost any string ([f25d6e5](https://github.com/salve-iterum/salve/commit/f25d6e5))
+
+
+
 ## <small>1.2.5 (2026-10-15)</small>
 
 * build: added pre-generated default schema ([212e3a5](https://github.com/salve-iterum/salve/commit/212e3a5))
