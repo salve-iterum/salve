@@ -5,7 +5,7 @@
  * @license MPL 2.0
  * @copyright Mangalam Research Center for Buddhist Languages
  */
-import { SaxesParser } from "saxes";
+import { SaxesParser } from "@salve-iterum/saxes";
 
 import { registry, ValueError, ValueValidationError } from "../../datatypes";
 import { DefaultNameResolver } from "../../default_name_resolver";

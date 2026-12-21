@@ -8,7 +8,7 @@
 import fileUrl from "file-url";
 import * as fs from "fs";
 import * as path from "path";
-import { SaxesAttributeNS, SaxesParser, SaxesTag } from "saxes";
+import { SaxesAttributeNS, SaxesParser, SaxesTag } from "@salve-iterum/saxes";
 
 import { convertRNGToPattern, DefaultNameResolver, Grammar,
          readTreeFromJSON } from "./validate";

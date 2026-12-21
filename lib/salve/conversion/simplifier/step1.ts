@@ -4,7 +4,7 @@
  * @license MPL 2.0
  * @copyright 2013, 2014 Mangalam Research Center for Buddhist Languages
  */
-import { SaxesAttributeNS } from "saxes";
+import { SaxesAttributeNS } from "@salve-iterum/saxes";
 import { Element, isElement, Text } from "../parser";
 import { SchemaValidationError } from "../schema-validation";
 import { findMultiDescendantsByLocalName, getName, groupBy,

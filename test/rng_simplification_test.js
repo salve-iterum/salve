@@ -10,7 +10,7 @@ const path = require("path");
 const { spawn } = require("child_process");
 const fs = require("fs");
 const { expect } = require("chai");
-const { SaxesParser } = require("saxes");
+const { SaxesParser } = require("@salve-iterum/saxes");
 const conversion = require("../build/dist/lib/salve/conversion");
 const { BasicParser, dependsOnExternalFile } =
       require("../build/dist/lib/salve/conversion/parser");

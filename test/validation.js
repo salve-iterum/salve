@@ -11,7 +11,7 @@
 const fs = require("fs");
 const path = require("path");
 const { assert } = require("chai");
-const { SaxesParser } = require("saxes");
+const { SaxesParser } = require("@salve-iterum/saxes");
 const salve = require("../build/dist");
 
 function fileAsString(p) {

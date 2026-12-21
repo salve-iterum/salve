@@ -5,7 +5,7 @@
  * @copyright Mangalam Research Center for Buddhist Languages
  */
 
-import { SaxesAttribute, SaxesAttributeNS, SaxesParser, SaxesTag } from "saxes";
+import { SaxesAttribute, SaxesAttributeNS, SaxesParser, SaxesTag } from "@salve-iterum/saxes";
 
 import { EName } from "../ename";
 import { ValidationError } from "../errors";
