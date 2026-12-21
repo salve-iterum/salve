@@ -1113,9 +1113,11 @@ const anyURIProgram = {
         ["simple", "a:b"],
         ["fragment", "a:/b#gaga"],
         ["relative URI", "aaa"],
+        ["IPv4 host", "http://192.168.0.1/x"],
       ],
       true: [
         [":", ":", ["not a valid anyURI"]],
+        ["angle brackets", "http://ex.com/<>", ["not a valid anyURI"]],
       ],
     },
   },
