@@ -1,3 +1,9 @@
+## <small>1.3.1 (2026-12-22)</small>
+
+* fix: accept the same anyURI values as Jing ([6aec9eb](https://github.com/salve-iterum/salve/commit/6aec9eb))
+
+
+
 ## 1.3.0 (2026-12-21)
 
 * build: switch from saxes to @salve-iterum/saxes ([0cbc94d](https://github.com/salve-iterum/salve/commit/0cbc94d))
