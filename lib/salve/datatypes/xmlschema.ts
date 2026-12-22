@@ -609,9 +609,16 @@ abstract class Base<T> implements Datatype<T> {
       converted === schemaValue.value;
   }
 
+  /**
+   * Whether the value is in the lexical space of this type.
+   */
+  protected isLexical(value: string): boolean {
+    return this.regexp.test(value);
+  }
+
   disallows(value: string, params: ParsedParams,
             context?: Context): ValueError[] | false {
-    if (!this.regexp.test(value)) {
+    if (!this.isLexical(value)) {
       return [new ValueError(this.typeErrorMsg)];
     }
 
@@ -1498,7 +1505,9 @@ class gMonth extends CommonStringBased {
 //
 // Though the specification referred above above does not require any syntactic
 // checks, in practice Jing reports errors on malformed URIs. We follow Jing's
-// lead.
+// lead: like Jing, we percent-encode the characters that RFC 3987 forbids
+// everywhere, and then check the syntax of the result. So "a|b" is valid, but
+// ":" and "%zz" are not.
 //
 
 // tslint:disable-next-line:max-line-length
@@ -1513,6 +1522,16 @@ class anyURI extends CommonStringBased {
   readonly needsContext: boolean = false;
   readonly validParams: Parameter[] =
     [patternP, lengthP, minLengthP, maxLengthP];
+
+  protected isLexical(value: string): boolean {
+    const encoded = this.convertValue(value)
+      .replace(/[ <>"{}|\\^`]/g, encodeURIComponent)
+      // Jing also allows square brackets in queries and fragments.
+      .replace(/[?#][^]*$/, tail => tail.replace(/[[\]]/g,
+                                                 encodeURIComponent));
+
+    return super.isLexical(encoded);
+  }
 }
 
 const types: any[] = [
