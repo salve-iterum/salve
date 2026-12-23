@@ -96,7 +96,7 @@
     "build": "gulp",
     "test": "gulp test",
     "install_test": "gulp install_test",
-    "preversion": "npm test && npm run install_test && git flow release start $npm_package_version",
+    "preversion": "npm test && npm run install_test",
     "version": "versync -b sync -a && conventional-changelog -p angular -i CHANGELOG.md -s && git add CHANGELOG.md"
   },
   "husky": {
