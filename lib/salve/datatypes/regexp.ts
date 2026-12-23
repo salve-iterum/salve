@@ -175,7 +175,7 @@ function convertString(input: string): string {
     const c = input[i];
     switch (c) {
       case "(":
-        top.output += "(?:";
+        top.output += isGroup(top) ? c : "(?:";
         break;
       case "[": {
         const negative = input[i + 1] === "^";
@@ -263,14 +263,25 @@ function convertString(input: string): string {
           }
         }
         else {
-          top.output += c;
+          // Skip the escaped character, so that it is not processed as if it
+          // were not escaped.
+          top.output += input.slice(i, i + 2);
+          i++;
         }
         break;
       }
+      case "$":
+      case "^":
+        // These are not anchors in XML Schema. A ^ that negates a character
+        // class is handled with "[".
+        top.output += `\\${c}`;
+        break;
       default:
         top.output += c;
     }
   }
 
-  return `^${root.output}$`;
+  // Without the group, the anchors would apply only to the first and last
+  // alternatives.
+  return input.includes("|") ? `^(?:${root.output})$` : `^${root.output}$`;
 }

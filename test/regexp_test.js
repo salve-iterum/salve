@@ -14,7 +14,7 @@ const regexp = require("../build/dist/lib/salve/datatypes/regexp");
 const conversionTests = [
   "", "^$", RegExp,
   "abc", "^abc$", RegExp,
-  "abc|def", "^abc|def$", RegExp,
+  "abc|def", "^(?:abc|def)$", RegExp,
   "abc+", "^abc+$", RegExp,
   "abc?", "^abc?$", RegExp,
   "abc*", "^abc*$", RegExp,
@@ -39,9 +39,22 @@ const conversionTests = [
   // Subtractions,
   "ab[abcd-[bc]]cd", "^ab(?:(?![bc])[abcd])cd$", RegExp,
   "ab[abcd-[bc-[c]]]cd", "^ab(?:(?!(?:(?![c])[bc]))[abcd])cd$", RegExp,
-  "(\\p{L}|\\p{N}|\\p{P}|\\p{S})+", "^(?:\\p{L}|\\p{N}|\\p{P}|\\p{S})+$",
+  "(\\p{L}|\\p{N}|\\p{P}|\\p{S})+", "^(?:(?:\\p{L}|\\p{N}|\\p{P}|\\p{S})+)$",
   XRegExp,
   "ab[a-d-[bc-[c]]]cd", "^ab(?:(?!(?:(?![c])[bc]))[a-d])cd$", RegExp,
+  // Parentheses are literal in a character class.
+  "[(a)]", "^[(a)]$", RegExp,
+  // $ and ^ are not anchors in XML Schema.
+  "a$", "^a\\$$", RegExp,
+  "$?", "^\\$?$", RegExp,
+  "^a", "^\\^a$", RegExp,
+  "[^a]", "^[^a]$", RegExp,
+  // Escaped metacharacters.
+  "\\(a\\)", "^\\(a\\)$", RegExp,
+  "\\[a\\]", "^\\[a\\]$", RegExp,
+  "[\\(\\[\\]\\-]", "^[\\(\\[\\]\\-]$", RegExp,
+  "\\$\\^", "^\\$\\^$", RegExp,
+  "\\\\d", "^\\\\d$", RegExp,
 ];
 
 const matchingTests = [
@@ -60,6 +73,24 @@ const matchingTests = [
   false, "ab[^a\\S\\dq]cd", "ab1cd",
   true, "[\\i]", "a",
   true, "[\\c]", "a",
+  true, "[a-g]|none", "a",
+  true, "[a-g]|none", "none",
+  false, "[a-g]|none", "apple",
+  false, "[a-g]|none", "xnone",
+  true, "[(]", "(",
+  false, "[(]", "?",
+  true, "a$", "a$",
+  false, "a$", "a",
+  true, "^a", "^a",
+  true, "[$^]", "^",
+  // The ^ must not become a negation once \\S is taken out of the class.
+  false, "[\\S^]", " ",
+  true, "\\(a\\)", "(a)",
+  false, "\\(a\\)", "a",
+  true, "\\[a\\]", "[a]",
+  true, "[\\[\\]]+", "[]",
+  false, "[\\(]", "?",
+  true, "\\\\d", "\\d",
 ];
 
 describe("XML Schema regexp", () => {
