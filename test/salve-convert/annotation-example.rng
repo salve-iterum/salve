@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<grammar xmlns="http://relaxng.org/ns/structure/1.0" xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">
+  <start>
+    <ref name="foo"/>
+  </start>
+  <!-- The example has no namespace of its own, so its elements are in the Relax
+       NG namespace. They must be ignored. -->
+  <a:example>
+    <bar>
+      <name>x</name>
+    </bar>
+    <define name="foo">
+      <notAllowed/>
+    </define>
+  </a:example>
+  <define name="foo">
+    <element name="foo">
+      <empty/>
+    </element>
+  </define>
+</grammar>

@@ -597,24 +597,22 @@ export class BasicParser {
     this.validator.onopentag(node);
 
     // We can skip creating Element objects for foreign nodes and their
-    // children.
+    // children. This includes elements in the RELAX NG namespace that appear
+    // in an annotation, like an example that uses the default namespace.
     if ((node.uri !== RELAXNG_URI
-      && node.uri !== ANNOS_URI && node.uri !== XHTML_URI) || this.drop !== 0) {
+      && node.uri !== ANNOS_URI && node.uri !== XHTML_URI) || this.drop !== 0
+      || this.isAnnotation) {
       this.drop++;
 
       return;
     }
 
     if (node.uri === ANNOS_URI || node.uri === XHTML_URI) {
-      if (!this.isAnnotation) {
-        this.isAnnotation = true;
-        this.docStack.push({
-          node,
-          text: "",
-        });
-      } else {
-        this.drop++;
-      }
+      this.isAnnotation = true;
+      this.docStack.push({
+        node,
+        text: "",
+      });
     } else {
       this.stack.push({
         node,
