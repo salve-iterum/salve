@@ -1,7 +1,9 @@
-/* global describe it salve */
+/* global describe it */
 
 describe("convertRNGToPattern", function testConvertRNGToPattern() {
   "use strict";
+
+  var salve = window["salve-annos"];
 
   // These functions also exercise the validation machinery of salve
   // because converting the schemas require first to validate them.

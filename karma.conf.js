@@ -13,7 +13,7 @@ catch (ex) {} // eslint-disable-line no-empty
 module.exports = function configure(config) {
   const options = {
     basePath: "",
-    frameworks: ["mocha", "chai", "source-map-support"],
+    frameworks: ["mocha", "source-map-support"],
     files: [
       "build/dist/salve.min.js",
       "browser-test/**/*.js",
