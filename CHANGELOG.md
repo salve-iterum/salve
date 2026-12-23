@@ -1,3 +1,11 @@
+## <small>1.3.2 (2026-12-23)</small>
+
+* build: make npm test pass again ([da8f039](https://github.com/salve-iterum/salve/commit/da8f039))
+* build: remove the git flow step from preversion ([c94fdd2](https://github.com/salve-iterum/salve/commit/c94fdd2))
+* fix: convert XML Schema patterns to JavaScript correctly ([4f86755](https://github.com/salve-iterum/salve/commit/4f86755))
+
+
+
 ## <small>1.3.1 (2026-12-22)</small>
 
 * fix: accept the same anyURI values as Jing ([6aec9eb](https://github.com/salve-iterum/salve/commit/6aec9eb))

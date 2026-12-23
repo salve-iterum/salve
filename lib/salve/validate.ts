@@ -6,7 +6,7 @@
  * @copyright Mangalam Research Center for Buddhist Languages
  */
 
-export const version: string = "1.3.1";
+export const version: string = "1.3.2";
 
 export { eventsToTreeString, EventSet, Grammar, GrammarWalker,
          BasePattern, FireEventResult, EndResult } from "./patterns";
