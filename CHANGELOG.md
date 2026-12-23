@@ -1,3 +1,9 @@
+## <small>1.3.3 (2026-12-23)</small>
+
+* fix: ignore Relax NG elements inside annotations ([95b060a](https://github.com/salve-iterum/salve/commit/95b060a))
+
+
+
 ## <small>1.3.2 (2026-12-23)</small>
 
 * build: make npm test pass again ([da8f039](https://github.com/salve-iterum/salve/commit/da8f039))
